@@ -54,7 +54,7 @@ jobs:
           BOT_NAME:        ${{ secrets.BOT_NAME }}
         run: python beAware.py
         
-      - if: steps.restore-db.outputs.cache-hit == 'true'
+      - if: steps.restore-db.outputs.cache-hit != ''
         name: 🚀 Run Feedaroo (single check)
         env:
           WEBHOOK:         ${{ secrets.WEBHOOK }}
