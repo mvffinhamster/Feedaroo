@@ -37,7 +37,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: sent_feedaroo.json
-          key: feedaroo-sent-db-global-${{ steps.prev-run.outputs.num }}
+          key: feedaroo-sent-db-global-8209
           restore-keys: |
             feedaroo-sent-db-global
 
