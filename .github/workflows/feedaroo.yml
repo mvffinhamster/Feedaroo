@@ -37,7 +37,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: sent_feedaroo.json
-          key: feedaroo-sent-db-global-8209
+          key: feedaroo-sent-db-global-${{ steps.prev-run.outputs.num }}
           restore-keys: |
             feedaroo-sent-db-global
 
@@ -54,8 +54,7 @@ jobs:
           BOT_NAME:        ${{ secrets.BOT_NAME }}
         run: python beAware.py
         
-      - if: steps.restore-db.outputs.cache-hit != ''
-        name: 🚀 Run Feedaroo (single check)
+      - name: 🚀 Run Feedaroo (single check)
         env:
           WEBHOOK:         ${{ secrets.WEBHOOK }}
           LOG_WEBHOOK:     ${{ secrets.LOG_WEBHOOK }}
